@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@100..900&family=JetBrains+Mono:wght@100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-brand: #C5A056;
+  
+  /* Defaults (Dark Mode) */
+  --color-bg-main: #0A0A0A;
+  --color-bg-alt: #0F0F0F;
+  --color-bg-card: #121212;
+  --color-text-main: #FFFFFF;
+  --color-text-muted: #9CA3AF; /* gray-400 */
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --color-border-strong: rgba(255, 255, 255, 0.1);
+}
+
+.light {
+  --color-bg-main: #FDFCFB;
+  --color-bg-alt: #F4F1EE;
+  --color-bg-card: #FFFFFF;
+  --color-text-main: #1A1A1A;
+  --color-text-muted: #6B7280; /* gray-500 */
+  --color-border-subtle: rgba(0, 0, 0, 0.05);
+  --color-border-strong: rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[var(--color-bg-main)] text-[var(--color-text-main)] transition-colors duration-300;
+  }
+}
+
+.dark-card {
+  @apply bg-[var(--color-bg-card)] border border-[var(--color-border-subtle)] rounded-2xl transition-all hover:border-[var(--color-border-strong)];
+}
+
+.gold-text {
+  @apply text-[var(--color-brand)];
+}
